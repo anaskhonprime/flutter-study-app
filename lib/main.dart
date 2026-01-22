@@ -14,29 +14,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  getPermission() async {
-    var status = await Permission.contacts.status;
-    if (status.isGranted) {
-      print('Acceed');
-      List<Contact> contacts = await FlutterContacts.getContacts(
-        withProperties: true,
-      );
-
-      setState(() {
-        names = contacts;
-      });
-
-      addName(a) {
-        setState(() {
-          names.add(a);
-        });
-      }
-    } else if (status.isDenied) {
-      print("Denied");
-      Permission.contacts.request();
-    }
-  }
-
   var names = [];
   var total = 3;
 
@@ -74,14 +51,7 @@ class _MyAppState extends State<MyApp> {
       appBar: AppBar(
         title: Text("Home", style: TextStyle(color: Colors.white)),
         backgroundColor: Color.fromARGB(255, 74, 50, 184),
-        actions: [
-          IconButton(
-            onPressed: () {
-              getPermission();
-            },
-            icon: Icon(Icons.contacts),
-          ),
-        ],
+        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.contacts))],
       ),
       body: ListView.builder(
         padding: EdgeInsets.all(30),
